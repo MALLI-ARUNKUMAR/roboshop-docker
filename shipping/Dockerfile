@@ -1,4 +1,4 @@
-FROM 3.9.14
+FROM maven:3.9.14
 RUN mkdir /app 
 COPY src ./src
 COPY pom.xml .
