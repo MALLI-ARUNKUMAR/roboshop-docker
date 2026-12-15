@@ -5,10 +5,10 @@ COPY payment.ini .
 COPY *.py .
 COPY requirements.txt .
 RUN pip3 install -r requirements.txt
-ENV CART_HOST=cart
-    USER_HOST=user
-    AMQP_HOST=rabbitmq
-    AMQP_USER=roboshop
+ENV CART_HOST=cart \
+    USER_HOST=user \
+    AMQP_HOST=rabbitmq \
+    AMQP_USER=roboshop \
     AMQP_PASS=roboshop123
 CMD ["uwsgi","--ini","payment.ini"]
 
