@@ -1,6 +1,6 @@
 FROM maven:3.9.14
 EXPOSE 8080
-RUN mkdir /app 
+WORKDIR /app 
 COPY src ./src
 COPY pom.xml .
 RUN mvn clean package 
