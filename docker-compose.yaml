@@ -1,14 +1,5 @@
 services:
-  frontend:
-    build: ./frontend
-    image: arunmalli/frontend:1.0.0
-    container_name: frontend
-    ports:
-    - "80:80"
-    depends_on:
-    - catalogue
-    - user
-    - cart
+  
   catalogue:
     build: ./catalogue
     image: arunmalli/catalogue:1.0.0
@@ -29,6 +20,33 @@ services:
     depends_on:
     - redis
     - catalogue 
+  shipping:
+    build: ./shipping
+    image: arunmalli/shipping:1.0.0
+    container_name: shipping
+    depends_on:
+    - cart
+    - mysql
+  payment:
+    build: ./payment
+    image: arunmalli/payment:1.0.0
+    container_name: payment
+    depends_on:
+    - cart
+    - user
+    - rabbitmq   
+  frontend:
+    build: ./frontend
+    image: arunmalli/frontend:1.0.0
+    container_name: frontend
+    ports:
+    - "80:80"
+    depends_on:
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment  
   mongodb:
     build: ./mongodb
     image: arunmalli/mongodb:1.0.0
@@ -36,8 +54,14 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
-
-
+  mysql:
+    build: ./mysql
+    image: arunmalli/mysql:1.0.0
+    container_name: mysql
+  rabbitmq:
+    build: ./rabbitmq
+    image: arunmalli/rabbitmq:1.0.0
+    container_name: rabbitmq  
 networks:
   default:
     driver: bridge
