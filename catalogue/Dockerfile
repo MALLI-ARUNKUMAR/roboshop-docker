@@ -1,5 +1,5 @@
 FROM node:20.20.2-alpine3.22 As builder
-RUN mkdir /app 
+WORKDIR /app 
 COPY package.json .
 COPY *.js .
 RUN npm install 
